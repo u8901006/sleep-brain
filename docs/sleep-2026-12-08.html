@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sleep Brain &middot; 睡眠醫學文獻日報 &middot; 2026年12月8日</title>
+<meta name="description" content="2026年12月8日 睡眠醫學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0d1b2a; --surface: #1b2838; --line: #2a3f55; --text: #e0e6ed; --muted: #8899aa; --accent: #00b4d8; --accent-soft: rgba(0,180,216,0.12); --card-bg: rgba(27,40,56,0.92); --glow: rgba(0,180,216,0.15); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 40%, #162447 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 20%, rgba(0,180,216,0.04) 0%, transparent 50%), radial-gradient(circle at 70% 80%, rgba(72,149,239,0.03) 0%, transparent 50%); z-index: 0; pointer-events: none; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #4895ef); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(0,180,216,0.3); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid rgba(0,180,216,0.3); color: var(--accent); }
+  .badge-count { background: rgba(0,180,216,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.2), 0 0 40px var(--glow); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,180,216,0.1); border-color: rgba(0,180,216,0.3); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), #4895ef); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #4ade80; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(74,222,128,0.1); border-radius: 4px; }
+  .utility-mid { color: #fbbf24; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(251,191,36,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,153,170,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(13,27,42,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(0,180,216,0.2); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #4895ef); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 10px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,180,216,0.1); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .newsletter-desc { font-size: 12px; color: var(--muted); font-weight: 400; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">😴</div>
+    <div class="header-text">
+      <h1>Sleep Brain &middot; 睡眠醫學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月8日</span>
+        <span class="badge badge-count">📊 11 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於睡眠神經生理機制（如慢波睡眠喚醒過程、腦血管屏障交換）、睡眠與精神健康雙向關係（孟德爾隨機化、孕婦睡眠健康）、以及睡眠科技與個體差異（睡眠追蹤焦慮、性別差異、維生素D基因型）的交互作用，展現從基礎科學到精準醫療的多維度研究趨勢。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>雙向孟德爾隨機化研究：睡眠時長與重性憂鬱症的因果關係</h3>
+          <p class="journal-source">Sleep &middot; Bidirectional Mendelian Randomization Study of Sleep Duration and Major Depressive Disorder</p>
+          <p>基因證據證實短睡眠可能增加重性憂鬱症風險，而憂鬱症則可能導致長睡眠，釐清雙向因果關係，支持睡眠干預預防憂鬱症的臨床邏輯。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">歐洲裔成年人（UK Biobank 與 PGC GWAS 數據）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">基因預測的短睡眠（<7小時）與長睡眠（>9小時）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">正常睡眠時長；重性憂鬱症基因風險評分</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">短睡眠因果增加 MDD 風險（OR 1.112）；MDD 因果導致長睡眠（OR 1.222）</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">睡眠與精神醫學</span><span class="tag">失眠</span><span class="tag">睡眠型態</span><span class="tag">生物節律</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43147709/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">👩‍⚕️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>合併憂鬱症的 COMISA 患者：性別在治療依從性與醫療利用的差異</h3>
+          <p class="journal-source">Sleep &middot; Sex Differences in Treatment Adherence and Healthcare Utilization Among Adults with COMISA and Depression</p>
+          <p>超過 2 萬名 COMISA 合併憂鬱症患者的真實世界數據顯示，女性 PAP 依從性較低但抗憂鬱藥物依從性較高，卻有更高急診使用率與醫療成本，凸顯性別化照護需求。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">22,901 位 COMISA 合併憂鬱症成人（65% 女性）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">PAP 治療與抗憂鬱藥物療法</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">男性 vs. 女性（IPTW 平衡後）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">女性 PAP 依從性較低；抗憂鬱藥依從性較高；急診率（40.7% vs 35.7%）與成本顯著較高</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">睡眠呼吸中止症</span><span class="tag">失眠</span><span class="tag">睡眠與精神醫學</span><span class="tag">睡眠公共衛生</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43147720/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>血腦屏障水交換率隨 NREM 睡眠與 Delta 功率增加</h3>
+          <p class="journal-source">Sleep &middot; Blood-brain barrier water exchange is associated with sleep-wake state and electroencephalographic delta power in humans</p>
+          <p>人類腦內鏡記錄證實：NREM 睡眠與慢波活動顯著增加血腦屏障水交換率，為膠淋巴系統清除代謝廢物的體內動態機制提供直接影像學證據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">21 位睡眠限制成人（32-57歲）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">NREM 睡眠狀態與 EEG delta 功率</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">清醒狀態；低 delta 功率</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">全腦 BBB-kw 在 NREM 较清醒增加 11.44 min⁻¹；每 0.1 delta 功率增加對應 6.69 min⁻¹ 升高</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">腦膠淋巴系統</span><span class="tag">慢波睡眠</span><span class="tag">睡眠神經科學</span><span class="tag">睡眠結構</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43147699/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>慢波睡眠喚醒過程的皮質激活時序：腦內電極記錄證據</h3>
+          <p class="journal-source">Journal of sleep research &middot; Changes in Cortical Activity During Awakening From Slow-Wave Sleep: Evidence From Intracranial Recordings in Humans</p>
+          <p>腦內電極揭示從慢波睡眠喚醒遵循固定時序：先前 delta 活動 → alpha-beta 爆發 → delta-theta 功率下降，島葉、海馬體與額葉最早激活，解析生理性喚醒與異態睡眠機制。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">7 位藥物難治性癲癇患者（立體腦電記錄）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">從慢波睡眠自然喚醒</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">深層 SWS 參考期</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">三階段連續性皮質激活模式；島葉/海馬體/額下回最早激活；高伽瑪活動於喚醒後秒內出現於額顳葉</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">睡眠神經科學</span><span class="tag">慢波睡眠</span><span class="tag">異睡症</span><span class="tag">睡眠結構</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43150846/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🤰</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>早期懷孕多維度睡眠健康潛在類別與憂鬱症狀關聯</h3>
+          <p class="journal-source">Sleep health &middot; Associations between multidimensional sleep health and depressive symptoms in early pregnancy: A latent class analysis</p>
+          <p>516 位早期孕婦潛在類別分析識別出三型睡眠健康模式：優良型（55%）、整體受損型（21%）與低滿意度型（24%）；後兩者憂鬱症狀顯著較高（OR 4.25 與 2.71），睡眠滿意度與效率為關鍵維度。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">516 位早期孕婦</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">多維度睡眠健康（滿意度、警覺性、時程、效率、時長）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">優良睡眠模式 vs. 整體受損/低滿意度模式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">整體受損型與低滿意度型憂鬱症狀 β 值約 1.9；可能憂鬱症 OR 分別為 4.25 與 2.71</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">睡眠與精神醫學</span><span class="tag">睡眠型態</span><span class="tag">睡眠公共衛生</span><span class="tag">兒童睡眠</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43149381/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">⌚</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>睡眠追蹤器使用與睡眠焦慮：完美主義為關鍵調節因子</h3>
+          <p class="journal-source">Sleep health &middot; Sleep tracker use and sleep anxiety: Are perfectionism and seeking proxies for internal states moderating factors?</p>
+          <p>1050 人横斷研究發現：睡眠追蹤器僅在高完美主義者中增加睡眠焦慮（orthosomnia），低完美主義者無差異；依賴外部指標判斷內在狀態則無論追蹤器皆相關焦慮，提示個體脆弱性畫像的重要性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">1050 位成人（18-75歲，68% 女性）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">消費級睡眠追蹤器使用</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">非使用者；分層完美主義高低</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">完美主義×追蹤器交互作用顯著（p=.03）；高完美主義組使用者焦慮顯著較高（p=.004）</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">睡眠科技</span><span class="tag">失眠</span><span class="tag">睡眠與精神醫學</span><span class="tag">CBT-I</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43149380/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>VDR 基因型調節維生素 D 與睡眠時長關聯（僅見於女性）</h3>
+          <p class="journal-source">Sleep &middot; VDR genotype modifies the association between 25-hydroxy-vitamin D and sleep duration</p>
+          <p>多倫多營養基因組學研究發現：女性 25(OH)D <50 nmol/L 在特定 VDR SNP（如 rs1544410 CT 基因型）下顯著縮短睡眠時長；男性無此關聯，支持女性個性化維生素 D 補充改善睡眠的精準醫學證據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">多倫多營養基因組健康研究參與者（分性別分析）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">血清 25(OH)D 濃度 <50 vs ≥50 nmol/L</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同 VDR 基因型（7 SNPs）與基因風險評分 (GRS 3-7)</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">女性低維生素 D 配合風險基因型/高 GRS 顯著縮短平日睡眠；男性無顯著關聯</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">睡眠型態</span><span class="tag">生物節律</span><span class="tag">睡眠公共衛生</span><span class="tag">睡眠與精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43147708/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🌙</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>兒童童年惡夢 CBT 治療後的生活品質改善：照顧者與兒童雙視角</h3>
+          <p class="journal-source">Behavioral sleep medicine &middot; Youth and Caregiver Perspectives on Quality of Life Following Cognitive Behavioral Therapy for Nightmares in Children</p>
+          <p>CBT-NC 不僅減少惡夢，訪談顯示多數兒童情緒、睡眠、學校表現、自我效能顯著改善，甚至有報告自殺意念減少，確認惡夢治療的廣泛心理社會效益。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">25 位照顧者與 15 位青少年（6-17歲，完成 CBT-NC）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">兒童認知行為治療惡夢 (CBT-NC)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">治療前基線（質性訪談回溯）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">五大生活品質主題改善：情緒、情緒處理、人際、學校、照顧者壓力；三大治療效益：技能使用、睡眠改善、自我效能</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">異睡症</span><span class="tag">CBT-I</span><span class="tag">兒童睡眠</span><span class="tag">睡眠與精神醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43147808/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>夜間血糖波動對兒童青少年第一型糖尿病體動記錄睡眠的影響</h3>
+          <p class="journal-source">Sleep medicine</p>
+          <p>69 位 T1D 兒童 498 夜數據顯示：血糖變異係數 (CV) 每升高 10%，睡眠品質評分惡化 OR 1.21、WASO 增加 1.12 分鐘/小時、睡眠效率下降 0.78%，但效應量小、臨床意義待釐清。</p>
+          <div class="card-footer">
+            <span class="tag">兒童睡眠</span><span class="tag">體動記錄</span><span class="tag">睡眠型態</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148495/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">❤️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>OSA 中 T 型心率反應機制的重新探討</h3>
+          <p class="journal-source">Sleep</p>
+          <p>探討阻塞性睡眠呼吸中止症中特徵性 T 型心率變化的生理機制（摘要未提供細節）。</p>
+          <div class="card-footer">
+            <span class="tag">睡眠呼吸中止症</span><span class="tag">睡眠呼吸生理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43147698/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">☀️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>雙重時間給予者模型：整合社會節律規律性與晝夜光照於情感障礙</h3>
+          <p class="journal-source">Chronobiology international</p>
+          <p>提出整合社會節律指標 (SRM) 與可穿戴光劑量測定（melanopic EDI）的雙重 Zeitgeber 模型，為情感障礙的 IPSRT 治療提供可測試的理論框架。</p>
+          <div class="card-footer">
+            <span class="tag">晝夜節律障礙</span><span class="tag">生物節律</span><span class="tag">睡眠與精神醫學</span><span class="tag">輪班工作</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43146794/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        </div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">睡眠與精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">睡眠神經科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">失眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">睡眠呼吸中止症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">異睡症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">兒童睡眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">睡眠型態</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">生物節律</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">睡眠科技</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">腦膠淋巴系統</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">慢波睡眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">CBT-I</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">睡眠公共衛生</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">體動記錄</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">晝夜節律障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            </div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">孟德爾隨機化</span><span class="keyword">COMISA</span><span class="keyword">血腦屏障</span><span class="keyword">慢波睡眠</span><span class="keyword">睡眠追蹤器</span><span class="keyword">完美主義</span><span class="keyword">維生素D</span><span class="keyword">VDR基因型</span><span class="keyword">懷孕睡眠</span><span class="keyword">兒童惡夢</span><span class="keyword">CBT-NC</span><span class="keyword">第一型糖尿病</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報 <span class="newsletter-desc">· 掌握最新睡眠醫學資訊</span></span>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3-ultra-550b-a55b</span>
+    <span><a href="https://github.com/u8901006/sleep-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
