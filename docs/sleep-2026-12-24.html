@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sleep Brain &middot; 睡眠醫學文獻日報 &middot; 2026年12月24日</title>
+<meta name="description" content="2026年12月24日 睡眠醫學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0d1b2a; --surface: #1b2838; --line: #2a3f55; --text: #e0e6ed; --muted: #8899aa; --accent: #00b4d8; --accent-soft: rgba(0,180,216,0.12); --card-bg: rgba(27,40,56,0.92); --glow: rgba(0,180,216,0.15); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 40%, #162447 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 20%, rgba(0,180,216,0.04) 0%, transparent 50%), radial-gradient(circle at 70% 80%, rgba(72,149,239,0.03) 0%, transparent 50%); z-index: 0; pointer-events: none; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #4895ef); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(0,180,216,0.3); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid rgba(0,180,216,0.3); color: var(--accent); }
+  .badge-count { background: rgba(0,180,216,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.2), 0 0 40px var(--glow); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,180,216,0.1); border-color: rgba(0,180,216,0.3); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), #4895ef); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #4ade80; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(74,222,128,0.1); border-radius: 4px; }
+  .utility-mid { color: #fbbf24; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(251,191,36,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,153,170,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(13,27,42,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(0,180,216,0.2); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #4895ef); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 10px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,180,216,0.1); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .newsletter-desc { font-size: 12px; color: var(--muted); font-weight: 400; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">😴</div>
+    <div class="header-text">
+      <h1>Sleep Brain &middot; 睡眠醫學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月24日</span>
+        <span class="badge badge-count">📊 10 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於兒童腦血管疾病、失眠機制精細化、以及睡眠治療長效性三大領域。其中，兒童中枢神經系统疾病與睡眠呼吸問題的關聯、悖妄失眠的分類框架創新以及口腔義齒治療的長期實效提供了重要臨床視角。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>睡眠障礙與動腦（動腦腦血管意外）兒童認知結論：打鼾是關鍵影響因子</h3>
+          <p class="journal-source">Sleep medicine &middot; Sleep disordered breathing and cognitive outcomes in children with arterial ischemic stroke and high-risk neurovascular conditions.</p>
+          <p>小兒動腦患者中，PSG檢測到的打鼾與行為調節、情緒調節、認知調節及注意力缺陷顯著相關，顯示睡眠健康是影響腦損後認知康復的重要可調因子。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">6-18歲動腦或高危血管狀態兒童</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">一夜多導睡眠紀錄（PSG）與認知行為評估</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">調整性別與腦血管病史後比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">打鼾與行為調節、情緒調節、認知調節及注意力困難顯著相關</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">兒童睡眠</span><span class="tag">睡眠呼吸中止症</span><span class="tag">腦血管</span><span class="tag">認知功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43233595/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🛌</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>悖妄失眠雙重分類新框架：從微構構到神經機制</h3>
+          <p class="journal-source">Sleep medicine reviews &middot; Paradoxical insomnia: A novel dual-subtype framework based on multidimensional mechanisms.</p>
+          <p>提出悖妄失眠雙重分類框架，結合睡眠微構構、腦部影像與認知心理三個維度，為分型診斷與機制研究提供了新理論與分型依據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">失眠患者（特別是悖妄失眠群體）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">多維度機制分析（微構構、腦影像、認知心理）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統單一診斷分類</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">建立具病理生理意義的悖妄失眠雙重亞型分類</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">悖妄失眠</span><span class="tag">失眠</span><span class="tag">睡眠微構構</span><span class="tag">腦部影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43233591/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🦷</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>口腔義齒治療中枕用4.5年：近半患者因效果不佳或牙齒問題停用</h3>
+          <p class="journal-source">Sleep medicine &middot; Long-term use of mandibular advancement device in patients with moderate (to severe) obstructive sleep apnea: a prospective real-life study.</p>
+          <p>下顎前移裝置在選定的中重度阻礙性睡眠呼吸暫停症患者中長期使用，4.5年內近半患者因覺益損益或牙齒問題停用，轉往CPAP的比例高，但不良結論指出牙醫難以識別牙齒移位。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">經篩選的非胖症中重度阻礙性睡眠呼吸暫停症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">口腔義齒（下顎前移裝置）治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">CPAP治療或隨訪觀察</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">4.5年內65例中45.5%因效果不良或牙齒問題停用MAD，73.8%轉為CPAP</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">睡眠呼吸中止症</span><span class="tag">下顎前移裝置</span><span class="tag">治療依從性</span><span class="tag">口腔義齒</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43085176/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🩸</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>中風後夜間低氧幅度變異預測血管風險：新指標亮相</h3>
+          <p class="journal-source">Journal of sleep research &middot; New Metric of Nocturnal Hypoxemic Burden Predicts Vascular Risk After Stroke: Comparative Analysis.</p>
+          <p>中風急性期的低氧事件持續時間變異係數預測後續3年血管再發風險，優於傳統低氧負荷指標，反映血管功能與自律神經功能之失調。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">中風患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">住院後7天內的呼吸多導睡眠儀監測</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">其他夜間低氧負荷指標比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">desaturation peak durations之SD預測中風再發（HR 1.45, 95% CI 1.084-1.959）</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">中風</span><span class="tag">睡眠呼吸中止症</span><span class="tag">低氧負荷</span><span class="tag">血管風險</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43230505/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🐀</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>壓力增強咀嚼肌活動與睡眠中神經心臟活化的關聯：Bruxism機制新說</h3>
+          <p class="journal-source">Journal of sleep research &middot; Stress Amplifies Masticatory Muscle Activity and Its Coupling With Cortical and Cardiac Activation During Sleep.</p>
+          <p>壓力透過噬神經系統增強睡眠中咀嚼肌活動，並強化其與腦部與心臟活化的關聯，提供壓力導致牙齒磨耗與睡眠不穩定之病理生理機制解釋。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">大鼠（壓力模型）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">不可避免足電痙攣壓力</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安 sham 條件與 clonidine 干預</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">壓力顯著升高多導睡眠中咀嚼肌活動，並加強與腦電、心率變異的關聯</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">壓力</span><span class="tag">磨牙症</span><span class="tag">Bruxism</span><span class="tag">睡眠不穩定</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43230933/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>失眠後續睡眠回復之夜間分析：強化睡眠訓練優於單純剝奪</h3>
+          <p class="journal-source">Behavioral sleep medicine</p>
+          <p>治療後首夜總睡眠時間顯著增加，僅強化睡眠訓練組在第2夜維持改善，顯示睡眠恢復具夜間衰減模式，強化訓練對維持效果重要。</p>
+          <div class="card-footer">
+            <span class="tag">失眠</span><span class="tag">睡眠剝奪</span><span class="tag">強化睡眠訓練</span><span class="tag">CBT-I</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43231436/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👁</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>快速眼動睡眠行為障礙發作時間分佈研究：REM週期與顯微快速眼動前兆</h3>
+          <p class="journal-source">Journal of sleep research</p>
+          <p>RBD發作集中於REM睡眠中期，顯示前導的快速眼動增加可能作為發作預警指標，提供了客觀視訊多學睡眠的分析框架。</p>
+          <div class="card-footer">
+            <span class="tag">REM睡眠行為障礙</span><span class="tag">快速眼動</span><span class="tag">睡眠結構</span><span class="tag">視訊多導睡眠</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43230923/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>貼片與噴劑治療悖妄失眠系統綜述：效果與RSWA變化評估</h3>
+          <p class="journal-source">Sleep medicine</p>
+          <p>文獻顯示目前藥物治療雖能改善患者症狀，但對量化的REM無律動作用缺乏一致證據，臨床改善與量化的REM律動應作為獨立指標評估治療效果。</p>
+          <div class="card-footer">
+            <span class="tag">REM睡眠行為障礙</span><span class="tag">藥物治療</span><span class="tag">系統綜述</span><span class="tag">Melatonin</span><span class="tag">Clonazepam</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43077981/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👤</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>長期失眠患者睡眠時長個體化定義研究：重新思考「短睡」</h3>
+          <p class="journal-source">Sleep medicine</p>
+          <p>探討了個體化睡眠時長定義的必要性，提醒臨床上不宜照搬普遍推薦，需依據個體需求與生物標誌評估睡眠充足性。</p>
+          <div class="card-footer">
+            <span class="tag">失眠</span><span class="tag">睡眠時長</span><span class="tag">個人化</span><span class="tag">Sleep recommendations</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43078739/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>創傷後應激症群體睡眠架構病理生理綜述：從機制到治療</h3>
+          <p class="journal-source">Sleep medicine</p>
+          <p>系統綜述了PTSD中睡眠架構變化，闡述了恐懼記憶與睡眠調節的關聯，並評估了現有介入手段，為PTSD相關睡眠障礙的防治提供理論基礎。</p>
+          <div class="card-footer">
+            <span class="tag">PTSD</span><span class="tag">失眠</span><span class="tag">夜間惡夢</span><span class="tag">創傷後應激症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43097908/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        </div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">失眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">睡眠呼吸中止症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">兒童睡眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">REM睡眠行為障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">壓力</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">中風</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">悖妄失眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">強化睡眠訓練</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            </div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">睡眠呼吸中止症</span><span class="keyword">失眠</span><span class="keyword">兒童睡眠</span><span class="keyword">REM睡眠行為障礙</span><span class="keyword">壓力</span><span class="keyword">中風</span><span class="keyword">口腔義齒</span><span class="keyword">悖妄失眠</span><span class="keyword">強化睡眠訓練</span><span class="keyword">壓力相關睡眠障礙</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報 <span class="newsletter-desc">· 掌握最新睡眠醫學資訊</span></span>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/sleep-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
