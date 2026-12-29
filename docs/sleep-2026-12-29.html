@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sleep Brain &middot; 睡眠醫學文獻日報 &middot; 2026年12月29日</title>
+<meta name="description" content="2026年12月29日 睡眠醫學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0d1b2a; --surface: #1b2838; --line: #2a3f55; --text: #e0e6ed; --muted: #8899aa; --accent: #00b4d8; --accent-soft: rgba(0,180,216,0.12); --card-bg: rgba(27,40,56,0.92); --glow: rgba(0,180,216,0.15); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 40%, #162447 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 20%, rgba(0,180,216,0.04) 0%, transparent 50%), radial-gradient(circle at 70% 80%, rgba(72,149,239,0.03) 0%, transparent 50%); z-index: 0; pointer-events: none; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #4895ef); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(0,180,216,0.3); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid rgba(0,180,216,0.3); color: var(--accent); }
+  .badge-count { background: rgba(0,180,216,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.2), 0 0 40px var(--glow); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,180,216,0.1); border-color: rgba(0,180,216,0.3); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), #4895ef); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #4ade80; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(74,222,128,0.1); border-radius: 4px; }
+  .utility-mid { color: #fbbf24; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(251,191,36,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(136,153,170,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(13,27,42,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(0,180,216,0.2); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #4895ef); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 10px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,180,216,0.1); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .newsletter-desc { font-size: 12px; color: var(--muted); font-weight: 400; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .clinic-links { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">😴</div>
+    <div class="header-text">
+      <h1>Sleep Brain &middot; 睡眠醫學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月29日</span>
+        <span class="badge badge-count">📊 12 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻集中探討了慢性腎臟病患者的不安胸部綜合征、食物攝取時間對睡眠的影響、熱浪對睡眠的威脅以及藥物對睡眠品質的影響，涵蓋了神經科學基礎、臨床病理生理機制以及環境因素對睡眠的多維度影響。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">⚕️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>End-Stage Kidney Disease Associated Restless Legs Syndrome: From Uremic Milieu to Sensorimotor Networks</h3>
+          <p class="journal-source">Nature and science of sleep &middot; Pathophysiology of Restless Legs Syndrome in End-Stage Kidney Disease: From the Uremic Milieu to Sensorimotor Networks</p>
+          <p>ESKD-associated RLS is a complex sensorimotor disorder driven by interplay of uremic milieu, iron homeostasis disruption, neurotransmitter dysregulation, and glial dysfunction, significantly disrupting dialysis patients' sleep; this narrative review integrates heterogeneous evidence to generate a hypothesis-generating framework for mechanism-based interventions.</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">End-stage kidney disease patients with restless legs syndrome</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Narrative review integrating pathogenetic factors</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Not applicable (review article)</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Identified key pathogenic pathways including iron transport impairment, adenosine A1-receptor downregulation, corticostriatal glutamate hyperresponsiveness, and opioid system alterations shaping sensorimotor and arousal networks.</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">不寧腿症候群</span><span class="tag">睡眠呼吸中止症</span><span class="tag">腎臟病</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43249200/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Chronotype Moderation of Sleep Quality and Grey Matter Associations</h3>
+          <p class="journal-source">Nature and science of sleep &middot; Exploratory Analysis of Chronotype Moderation of Sleep Quality-Grey Matter Associations and Its Molecular Correlates in Healthy Young Adults</p>
+          <p>雖然發現睡眠品質與右側優回疾葉皮質粗糙度之間存在晨型與晚型的交互作用，但該發現對連續性晨型量尺度或排除有影響因素後不穩健，僅作為探索性發現，但仍提供了 chronotype 作為睡眠影響腦結構的潛在修飾因子。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Healthy young adults</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Subjective sleep quality assessment and chronotype classification</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Early chronotype vs Late chronotype groups</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Identified a significant chronotype×sleep quality interaction on gyrification index in the right superior temporal gyrus, which was not robust to sensitivity analyses.</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">睡眠型態</span><span class="tag">失眠</span><span class="tag">神經科學</span><span class="tag">認知</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43249258/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🌙</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Ramadan Fasting as a Natural Experiment on Meal Timing and Sleep</h3>
+          <p class="journal-source">Nature and science of sleep &middot; Eat at Dusk and Dawn, Sleep at Night: Ramadan as a Natural Experiment in Meal Timing and Sleep</p>
+          <p>利用Ramadan fasting作為天然實驗，探討進食時間重新排列對睡眠架構與昼夜節律的影響，雖然無摘要，但作為一項人口級別的自然實驗，極具研究價值，可提供關於進食時相對睡眠品質影響的實際數據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Participants observing Ramadan fast</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Ramadan fasting (meal timing manipulation)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Normal eating patterns outside Ramadan</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Not available (abstract missing), but expected to reveal effects of delayed meal timing on sleep architecture and circadian phase.</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">飲食習慣</span><span class="tag">昼夜節律障礙</span><span class="tag">睡眠剝奪</span><span class="tag">輪班工作</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43248761/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🔥</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Heatwaves and Sleep: A Growing Public Health Crisis</h3>
+          <p class="journal-source">Sleep medicine &middot; Sleep in a Warming World: Why Heatwaves Belong on the Sleep Medicine Agenda</p>
+          <p>氣候變遷使得熱浪成為睡眠醫學不可忽視的議題，熱浪顯著惡化睡眠效率、延長入睡潛時並增加覚醒頻率，特別是在老人和兒童等脆弱族群中，建議將熱暴露視為一種可調節的睡眠風險因子。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">General population, with emphasis on vulnerable groups (elderly, children)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Heatwave exposure assessment</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Normal temperature conditions</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Heat exposure significantly degrades sleep efficiency, increases sleep latency, and elevates arousal frequency, posing a growing public health concern in a warming world.</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">熱浪</span><span class="tag">睡眠剝奪</span><span class="tag">睡眠公共衛生</span><span class="tag">生物節律</span><span class="tag">老年睡眠</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43052101/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Narcolepsy Type 1 Long-Term Treatment Outcomes</h3>
+          <p class="journal-source">Sleep medicine &middot; Disease Severity and Treatment Associations in Narcolepsy Type 1: a Real-World Long-Term Prospective Cohort Study</p>
+          <p>奈雷X1患者在長期常規治療後整體嚴重程度改善，氧化亞氫鹽使用者軌跡最佳，但女性、年輕年齡以及不可檢測的下丘腦黑素激素-1仍與較高症狀嚴重度相關，提示個別化治療仍是當前的重點。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Children and adults with Narcolepsy Type 1</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Real-world routine treatment (mostly sodium oxybate)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Unmedicated baseline vs medicated follow-up</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Overall disease severity improved from baseline to follow-up; ESS, REM-related symptoms, and MSL improved; nocturnal sleep fragmentation and BMI increased only in non-sodium oxybate users.</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">嗜睡症</span><span class="tag">奈雷X1</span><span class="tag">睡眠結構</span><span class="tag">藥物治療</span><span class="tag">前瞻性研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43050735/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Pharmacotherapy Effects on EEG Markers of Sleepiness in OSA</h3>
+          <p class="journal-source">Sleep medicine &middot; Effects of pharmacotherapy on quantitative electroencephalogram measures of sleepiness in obstructive sleep apnea</p>
+          <p>雷伯汀單獨或聯用輔酰胺不能顯著改善next-day主觀或客觀嗜睡的神經生理標記，其安全性檔案良好，不會惡化次日覚醒狀態，為OSA患者使用此類藥物提供了神經生理層面的支持。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Patients with Obstructive Sleep Apnea</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Reboxetine alone or combined with oxybutynin</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Placebo</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">No significant main effect of treatment on slow EEG frequencies or theta/alpha ratio during morning KDT; treatment did not increase neurophysiological markers of next-day sleepiness.</span></div>
+            </div>
+          
+          <div class="card-footer">
+            <span class="tag">睡眠呼吸中止症</span><span class="tag">藥物治療</span><span class="tag">EEG</span><span class="tag">白天嗜睡</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43044485/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Exploratory Analysis of Chronotype Moderation of Sleep Quality-Grey Matter Associations and Its Molecular Correlates in Healthy Young Adults</h3>
+          <p class="journal-source">Nature and science of sleep</p>
+          <p>Secondary analysis of open neuroimaging data found a nominal interaction between sleep quality and chronotype on gyrification index in the right superior temporal gyrus, but the result did not survive sensitivity analyses, limiting its clinical conclusiveness.</p>
+          <div class="card-footer">
+            <span class="tag">睡眠型態</span><span class="tag">失眠</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43249258/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚕️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Pathophysiology of Restless Legs Syndrome in End-Stage Kidney Disease: From the Uremic Milieu to Sensorimotor Networks</h3>
+          <p class="journal-source">Nature and science of sleep</p>
+          <p>Narrative review detailing the multifactorial pathogenesis of ESKD-associated RLS, integrating evidence on iron homeostasis, neurotransmitter systems, neuroinflammation, and neuroimaging findings; emphasizes the need for mechanism-based therapeutic strategies.</p>
+          <div class="card-footer">
+            <span class="tag">不寧腿症候群</span><span class="tag">腎臟病</span><span class="tag">神經科學</span><span class="tag">睡眠呼吸中止症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43249200/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌙</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Eat at Dusk and Dawn, Sleep at Night: Ramadan as a Natural Experiment in Meal Timing and Sleep</h3>
+          <p class="journal-source">Nature and science of sleep</p>
+          <p>Utilizes Ramadan fasting as a natural experiment to study the effects of altered meal timing on sleep; abstract lacks detail, but the design offers unique real-world insights into circadian and sleep architecture changes.</p>
+          <div class="card-footer">
+            <span class="tag">飲食習慣</span><span class="tag">昼夜節律障礙</span><span class="tag">睡眠剝奪</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43248761/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔥</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Sleep in a Warming World: Why Heatwaves Belong on the Sleep Medicine Agenda</h3>
+          <p class="journal-source">Sleep medicine</p>
+          <p>Reviews the impact of heatwaves on sleep, highlighting significant degradation of sleep efficiency, increased sleep latency, and heightened arousal frequency, particularly in vulnerable populations, and calls for heat exposure to be recognized as a modifiable sleep risk factor.</p>
+          <div class="card-footer">
+            <span class="tag">熱浪</span><span class="tag">睡眠公共衛生</span><span class="tag">生物節律</span><span class="tag">老年睡眠</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43052101/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Disease Severity and Treatment Associations in Narcolepsy Type 1: a Real-World Long-Term Prospective Cohort Study</h3>
+          <p class="journal-source">Sleep medicine</p>
+          <p>Large real-world cohort study showing overall improvement in NT1 severity after long-term treatment, particularly with sodium oxybate, though baseline severity, female sex, younger age, and undetectable CSF hypocretin-1 were predictors of persistent severity.</p>
+          <div class="card-footer">
+            <span class="tag">嗜睡症</span><span class="tag">奈雷X1</span><span class="tag">睡眠結構</span><span class="tag">前瞻性研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43050735/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Effects of pharmacotherapy on quantitative electroencephalogram measures of sleepiness in obstructive sleep apnea</h3>
+          <p class="journal-source">Sleep medicine</p>
+          <p>Secondary analysis of a randomized trial found that reboxetine, with or without oxybutynin, did not significantly alter objective EEG markers of next-day sleepiness in OSA patients, supporting a favorable safety profile regarding daytime alertness.</p>
+          <div class="card-footer">
+            <span class="tag">睡眠呼吸中止症</span><span class="tag">藥物治療</span><span class="tag">EEG</span><span class="tag">白天嗜睡</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43044485/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        </div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">不寧腿症候群</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">熱浪</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">昼夜節律障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">睡眠呼吸中止症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">嗜睡症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">睡眠型態</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">神經科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            
+            <div class="topic-row">
+              <span class="topic-name">睡眠公共衛生</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            </div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">不寧腿症候群</span><span class="keyword">熱浪</span><span class="keyword">昼夜節律障礙</span><span class="keyword">睡眠呼吸中止症</span><span class="keyword">嗜睡症</span><span class="keyword">睡眠型態</span><span class="keyword">神經科學</span><span class="keyword">睡眠公共衛生</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報 <span class="newsletter-desc">· 掌握最新睡眠醫學資訊</span></span>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/sleep-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
